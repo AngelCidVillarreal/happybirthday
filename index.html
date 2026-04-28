@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Renata!</title>
+    <style>
+        :root {
+            --lb-red: #e60026;
+            --lb-black: #1a1a1a;
+            --chat-green: #39ff14;
+            --fnaf-bg: #050505;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--fnaf-bg);
+            /* Efecto de estática de fondo */
+            background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 1px, transparent 1px, transparent 2px);
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+
+        body.active {
+            background: radial-gradient(circle, #1a0000 0%, #050505 100%);
+        }
+
+        .stage {
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* PASTEL MEJORADO (Miraculous) */
+        .cake-container {
+            position: relative;
+            width: 200px;
+            height: 180px;
+            margin: 0 auto 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cake-container:hover { transform: scale(1.05); }
+
+        .layer {
+            position: relative;
+            border-radius: 8px 8px 4px 4px;
+            border: 3px solid var(--lb-black);
+        }
+
+        .layer-bottom {
+            width: 180px;
+            height: 60px;
+            background: var(--lb-red);
+            background-image: radial-gradient(var(--lb-black) 20%, transparent 20%);
+            background-size: 30px 30px;
+        }
+
+        .layer-top {
+            width: 130px;
+            height: 50px;
+            background: var(--lb-black);
+            border-color: var(--chat-green);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+            margin-bottom: -5px;
+            z-index: 2;
+        }
+
+        .candle {
+            width: 10px;
+            height: 35px;
+            background: linear-gradient(to top, var(--chat-green), #fff);
+            border-radius: 2px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .flame {
+            width: 14px;
+            height: 22px;
+            background: #ffcc00;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -25px;
+            left: -2px;
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .active .flame {
+            opacity: 1;
+            animation: flicker 0.1s infinite alternate;
+            box-shadow: 0 0 20px #ffcc00;
+        }
+
+        @keyframes flicker {
+            to { transform: scale(1.1) rotate(2deg); opacity: 0.8; }
+        }
+
+        /* TÍTULO Y VIDEO (Ocultos inicialmente) */
+        .celebration-content {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .active .celebration-content {
+            display: flex;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            color: var(--lb-red);
+            text-shadow: 3px 3px 0 var(--lb-black), 0 0 10px var(--chat-green);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            animation: glitch 0.3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(1px, 1px); }
+            50% { transform: translate(-1px, -1px); color: var(--chat-green); }
+            100% { transform: translate(1px, -1px); }
+        }
+
+        /* Contenedor del Video estilo Monitor FNAF */
+        .video-wrapper {
+            position: relative;
+            padding: 10px;
+            background: #111;
+            border: 4px solid #333;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .video-wrapper::before {
+            content: "REC ●";
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            color: red;
+            font-weight: bold;
+            z-index: 10;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .hint {
+            color: #555;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .active .hint { display: none; }
+    </style>
+</head>
+<body id="body">
+
+    <div class="stage" id="mainStage">
+        
+        <div class="cake-container" id="cake" onclick="startCelebration()">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="layer layer-top"></div>
+            <div class="layer layer-bottom"></div>
+        </div>
+
+        <div class="celebration-content">
+            <h1 class="title">¡FELIZ CUMPLEAÑOS RENATA!</h1>
+            
+            <div class="video-wrapper">
+                <iframe width="560" height="315" 
+                    src="https://www.youtube.com/embed/_Nkk92WFWIY?si=1OUTK4wy9Ln6fp4-" 
+                    title="YouTube video player" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <p class="hint">TOCA EL PASTEL PARA COMENZAR LA TRANSMISIÓN</p>
+    </div>
+
+    <script>
+        function startCelebration() {
+            const stage = document.getElementById('mainStage');
+            const body = document.getElementById('body');
+            
+            if(!stage.classList.contains('active')) {
+                stage.classList.add('active');
+                body.classList.add('active');
+                
+                // Efecto de vibración táctil si está disponible
+                if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+            }
+        }
+    </script>
+</body>
+</html>
